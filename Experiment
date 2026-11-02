@@ -1,0 +1,117 @@
+
+public class Experimenter {
+
+	// updatable probability table used for guesses
+	private double[] probabilities;
+	private double[] guessTable;
+	private int numGuessesLeft;
+	private double guessCost;
+	private double failCost;
+	
+	// get the initial table from the player in main
+	public Experimenter(double[] initialProbabilities,int initalNumGuesses,double initialGuessCost,double initialFailCost)
+	{
+		// set inital values from table
+		probabilities = initialProbabilities;
+		// ensure uniity for each pair of values
+		for (int i = 0; i < probabilities.length; i += 2)
+		{
+			double sum = probabilities[i] + probabilities[i+1];
+			if (sum != 1)
+			{
+				probabilities[i] /= sum;
+				probabilities[i+1] /= sum;
+			}
+		}
+		// set guess table to be equally likely for all values
+		guessTable = new double[probabilities.length];
+		for (double d : guessTable)
+		{
+			d = 1/(guessTable.length);
+		}
+		
+		// rest of the variables
+		numGuessesLeft = initalNumGuesses;
+		guessCost = initialGuessCost;
+		failCost = initialFailCost;
+		
+	}
+	
+	public double[] getProbTable()
+	{
+		return probabilities;
+	}
+	
+	public double getProbability(int index)
+	{
+		return probabilities[index];
+	}
+	
+	public void setValueInProbTable(int index, double p)
+	{
+		probabilities[index] = p;
+	}
+	
+	public double[] getGuessTable()
+	{
+		return guessTable;
+	}
+	
+	public double getGuessValue(int index)
+	{
+		return guessTable[index];
+	}
+	
+	public void setGuessValue(int index,double p)
+	{
+		guessTable[index] = p;
+	}
+	
+	public double Information(double probability)
+	{
+		// Shannon Entropy
+		return -1*Math.log(probability)*probability;
+	}
+	
+	public double getInformation(int index)
+	{
+		return Information(guessTable[index]);
+	}
+	
+	public void updateCosts()
+	{
+		// need guessCost(0) = 1; guessCost(19) -> infinity, because 20 guesses ends the game
+		guessCost = 1/(numGuessesLeft)+0.95;
+		// need failCost(0) = 5; failCost(19) = 0, because a failed guess or a normal guess ends the game
+		// guesses start at 20 and go to 0
+		failCost = 5/19*numGuessesLeft-5/19;	
+	}
+	
+	public double makeGuess()
+	{
+		double[] choice = {0,0};
+		for (int i = 0; i < guessTable.length; i++)
+		{
+			if (getInformation(i) >= choice[1])
+			{
+				choice[0] = i;
+				choice[1] = getInformation(i);
+			}
+		}
+		System.out.println("__!__Please make a measurement of variable " + (int)(choice[0]+1));
+		return choice[0];
+	}
+	
+	public void updateGuessTable(double previousChoice, boolean outcome)
+	{
+		if (previousChoice%2 == 0) // asked for a measurement of the postive value
+		{
+			// need a function that takes in 'outcome' and adjusts the Guess tables
+		}
+		else // asked for a measurment of thr negative value
+		{
+			// need a function that takes in 'outcome' and adjusts the Guess tables
+		}
+	}
+	
+}
