@@ -3,13 +3,14 @@ public class Experimenter {
 
 	// updatable probability table used for guesses
 	private double[] probabilities;
-	private double[] guessTable;
+	private double[] measurementTable;
 	private int numGuessesLeft;
-	private double guessCost;
+	private double AskCost;
 	private double failCost;
+	private int points;
 	
 	// get the initial table from the player in main
-	public Experimenter(double[] initialProbabilities,int initalNumGuesses,double initialGuessCost,double initialFailCost)
+	public Experimenter(double[] initialProbabilities,int initalNumGuesses,double initialAskCost,double initialFailCost)
 	{
 		// set inital values from table
 		probabilities = initialProbabilities;
@@ -24,16 +25,17 @@ public class Experimenter {
 			}
 		}
 		// set guess table to be equally likely for all values
-		guessTable = new double[probabilities.length];
-		for (double d : guessTable)
+		measurementTable = new double[probabilities.length];
+		for (double d : measurementTable)
 		{
-			d = 1/(guessTable.length);
+			d = 1/(measurementTable.length);
 		}
 		
 		// rest of the variables
 		numGuessesLeft = initalNumGuesses;
-		guessCost = initialGuessCost;
+		askCost = initialAskCost;
 		failCost = initialFailCost;
+		points = 0;
 		
 	}
 	
@@ -52,19 +54,19 @@ public class Experimenter {
 		probabilities[index] = p;
 	}
 	
-	public double[] getGuessTable()
+	public double[] getMeasurementTable()
 	{
-		return guessTable;
+		return measurementTable;
 	}
 	
-	public double getGuessValue(int index)
+	public double getMeasuredValue(int index)
 	{
-		return guessTable[index];
+		return measurementTable[index];
 	}
 	
-	public void setGuessValue(int index,double p)
+	public void setMeasuredValue(int index,double p)
 	{
-		guessTable[index] = p;
+		measurementTable[index] = p;
 	}
 	
 	public double Information(double probability)
@@ -78,19 +80,20 @@ public class Experimenter {
 		return Information(guessTable[index]);
 	}
 	
-	public void updateCosts()
+	public void updateCosts(int numGuessesRemaining)
 	{
-		// need guessCost(0) = 1; guessCost(19) -> infinity, because 20 guesses ends the game
-		guessCost = 1/(numGuessesLeft)+0.95;
+		numGuessesLeft = numGuessesRemaining;
+		// need askCost(0) = 1; askCost(19) -> infinity, because 20 guesses ends the game
+		askCost = 1/(19.001-numGuessesLeft)+1-1/19.001
 		// need failCost(0) = 5; failCost(19) = 0, because a failed guess or a normal guess ends the game
 		// guesses start at 20 and go to 0
-		failCost = 5/19*numGuessesLeft-5/19;	
+		failCost = (5*math.cos(math.PI*numGuessesLeft/19))*(1/(1+points))	
 	}
 	
-	public double makeGuess()
+	public double makeMeasurement()
 	{
 		double[] choice = {0,0};
-		for (int i = 0; i < guessTable.length; i++)
+		for (int i = 0; i < measurementTable.length; i++)
 		{
 			if (getInformation(i) >= choice[1])
 			{
@@ -99,19 +102,34 @@ public class Experimenter {
 			}
 		}
 		System.out.println("__!__Please make a measurement of variable " + (int)(choice[0]+1));
+		points += 1; // cost
 		return choice[0];
 	}
 	
-	public void updateGuessTable(double previousChoice, boolean outcome)
+	public void updateMeasurementTable(Choice, boolean outcome)
 	{
-		if (previousChoice%2 == 0) // asked for a measurement of the postive value
+		
+	}
+
+	public int makeGuess(numGuessesLeft)
+	{
+		numGuessesLeft -= 1;
+		return numGuessesLeft;
+	}
+
+	public int decideNextMove(numGuessesLeft)
+	{
+		// iterate through each choice, if failCost < askCost -> guess, else iterate until finished
+		// if no guess was made, ask for a measurement
+		for (double d : measurementTable)
 		{
-			// need a function that takes in 'outcome' and adjusts the Guess tables
+			if (failCost*Information(d) < askCost)
+			{
+				this.makeGuess(numGuessesLeft);
+			}
 		}
-		else // asked for a measurment of thr negative value
-		{
-			// need a function that takes in 'outcome' and adjusts the Guess tables
-		}
+		this.makeMeasurement();
+		return numGuessesLeft;
 	}
 	
 }

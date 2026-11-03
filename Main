@@ -7,7 +7,7 @@ public class Driver {
 		// Setup for the loop
 		Scanner experiment = new Scanner(System.in);
 		
-		System.out.println("Please enter the number of variables:");
+		System.out.println("Please enter the number of variables (x,y,z,etc.):");
 		double[] T = new double[2*experiment.nextInt()];
 		for (int j = 0; j < T.length; j += 2)
 		{
@@ -19,18 +19,15 @@ public class Driver {
 		
 		
 		int numberGuesses = 20;
-		int guessCost = 1;
-		int failCost = 5;
-		Experimenter E = new Experimenter(T,numberGuesses,guessCost,failCost);
+		int startingAskCost = 1;
+		int startingFailCost = 5;
+		Experimenter E = new Experimenter(T,numberGuesses,startingAskCost,startingFailCost);
 		
 		// Main loop
 		while(numberGuesses > 0)
 		{
-			double choice = E.makeGuess();
-			System.out.println("If the result was positive please type 'true', else type 'false'");
-			E.updateGuessTable(choice, experiment.nextBoolean());
-			E.updateCosts();
-			numberGuesses -= 1;
+			E.updateCosts(numberGuesses);
+			numberGuesses = E.decideNextMove(numberGuesses);
 		}
 	}
 
