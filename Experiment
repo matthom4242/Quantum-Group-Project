@@ -99,7 +99,7 @@ public class Experimenter {
 		// calculate the highest information for a measurement of that variable
 		for (int j = 0; j < probabilities[choice[0]].length; j++)
 		{
-			if (Information(probabilities[choice[0]][j]) > Information[choice[0][choice[1]]])
+			if (Information(probabilities[choice[0]][j]) > Information(probabilities[choice[0]][1]))
 			{
 				choice[1] = j;
 			}
