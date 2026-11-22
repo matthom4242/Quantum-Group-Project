@@ -5,7 +5,7 @@ public class Experimenter {
 	private double[][] probabilities;
 	private double[] measurementTable;
 	private int numGuessesLeft;
-	private double AskCost;
+	private double askCost;
 	private double failCost;
 	private int points;
 	
@@ -79,10 +79,10 @@ public class Experimenter {
 	{
 		numGuessesLeft = numGuessesRemaining;
 		// need askCost(0) = 1; askCost(19) -> infinity, because 20 guesses ends the game
-		askCost = 1/(19.001-numGuessesLeft)+1-1/19.001
+		askCost = 1/(19.001-numGuessesLeft)+1-1/19.001;
 		// need failCost(0) = 5; failCost(19) = 0, because a failed guess or a normal guess ends the game
 		// guesses start at 20 and go to 0
-		failCost = (5*math.cos(math.PI/2*numGuessesLeft/19))*(1/(1+points))	
+		failCost = (5*Math.cos(Math.PI/2*numGuessesLeft/19))*(1/(1+points));	
 	}
 	
 	public double makeMeasurement()
