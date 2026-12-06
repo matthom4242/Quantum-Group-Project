@@ -186,23 +186,37 @@ public double getExpectedInformationGain(int axis)
 		}
 		
 	
-	public void updateMeasurementTable(int[] choice, boolean outcome)
-	{
-		if (outcome == True) // up-state for the measured variable
+	public void updateMeasurementTable(int axis, boolean outcome)
 		{
-			// update the probability with some function of the entropy of that measurement
-			double change = Information(probabilities[choice[0]][choice[1]*2]);
-			setMeasuredValue(choice[0],getMeasuredValue(choice[0])+change);
-			// re-normalize
-			for (int i = 0; i < measurementTable.length; i++)
-			{
-				if (i != choice[0])
-				{
-					setMeasuredValue(i, getMeasuredValue(i)-(change/(measurementTable.length-1)));
+		    // Find the correct column in the fixed probability table
+		    // 0 = +X, 1 = -X
+		    // 2 = +Y, 3 = -Y
+		    // 4 = +Z, 5 = -Z
+		    int dimension = axis * 2;
 
-				}
-			}
+		    if (!outcome)
+		    {
+		        dimension++;
+		    }
 
+		    // Calculate the total probability of the observed outcome
+		    double totalProbability = 0;
+
+		    for (int i = 0; i < measurementTable.length; i++)
+		    {
+		        totalProbability += measurementTable[i] * probabilities[i][dimension];
+		    }
+
+		    if (totalProbability == 0)
+		    {
+		        throw new IllegalStateException("Received an outcome with zero probability.");
+		    }
+
+		    // Apply Bayes' rule to update each candidate's probability
+		    for (int i = 0; i < measurementTable.length; i++)
+		    {
+		        measurementTable[i] = measurementTable[i] * probabilities[i][dimension]/ totalProbability;
+		    }
 		}
 		else // down-state
 		{
