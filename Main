@@ -32,21 +32,36 @@ while (!experiment.hasNextInt())
 		}
 
 		double[][] T = new double[experiment.nextInt()][6];
-		// fill out the game's probability table
+		String[] axes = {"x", "y", "z"};
+		//Nested for loop allows easier implementation
 		for (int i = 0; i < T.length; i++)
 		{
-			System.out.println("Please enter the probability of a plus-x state for variable #" + (i+1));
-			T[i][0] = experiment.nextDouble();
-			// plus and minus must sum to unity
-			T[i][1] = 1 - T[i][0];
-			System.out.println("Please enter the probability of a plus-y state for variable #" + (i+1));
-			T[i][2] = experiment.nextDouble();
-			// plus and minus must sum to unity
-			T[i][3] = 1 - T[i][2];
-			System.out.println("Please enter the probability of a plus-z state for variable #" + (i+1));
-			T[i][4] = experiment.nextDouble();
-			// plus and minus must sum to unity
-			T[i][5] = 1 - T[i][4];
+		    for (int j = 0; j < 6; j += 2)
+		    {
+		        System.out.println( "Please enter the probability of a plus-" + axes[j / 2] + " state for variable #" + (i + 1));
+
+			//Ensure that a value between 0 and 1 is selected to prevent fat-fingering/ typos
+		        while (true)
+		        {
+		            if (experiment.hasNextDouble())
+		            {
+		                double p = experiment.nextDouble();
+		                if (p >= 0 && p <= 1)
+		                {
+		                    T[i][j] = p;
+		                    T[i][j + 1] = 1 - p;
+		                    break;
+		                }
+		            }
+		            else
+		            {
+		                experiment.next();
+		            }
+
+		            System.out.println(
+		                "Invalid input. Enter a decimal between 0 and 1:");
+		        }
+		    }
 		}
 		
 		
