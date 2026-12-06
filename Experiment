@@ -90,13 +90,6 @@ public class Experimenter {
 	
 	public void updateCosts(int numGuessesRemaining)
 	{
-		/*numGuessesLeft = numGuessesRemaining;
-		// need askCost(0) = 1; askCost(19) -> infinity, because 20 guesses ends the game
-		askCost = 1/(19.001-numGuessesLeft)+1-1/19.001;
-		// need failCost(0) = 5; failCost(19) = 0, because a failed guess or a normal guess ends the game
-		// guesses start at 20 and go to 0
-		failCost = (5*Math.cos(Math.PI/2*numGuessesLeft/19))*(1/(1+points));	*/
-
 	numGuessesLeft = numGuessesRemaining;
 	askCost = 1.0;
 	failCost = 5.0;
