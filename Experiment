@@ -284,19 +284,4 @@ public double getExpectedInformationGain(int axis)
 		    return bestChoice;
 		}
 
-	public int decideNextMove(numGuessesLeft)
-	{
-		// iterate through each choice, if failCost < askCost -> guess, else iterate until finished
-		// if no guess was made, ask for a measurement
-		for (int i = 0; i < measurementTable.length; i++)
-		{
-			if (failCost*getMeasuredInformation(i) < askCost)
-			{
-				numGuessesLeft = this.makeGuess(numGuessesLeft,i);
-				return numGuessesLeft;
-			}
-		}
-		this.makeMeasurement();
-		return numGuessesLeft;
-	}
 }
