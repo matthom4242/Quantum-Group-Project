@@ -13,17 +13,17 @@ public class Driver {
 		for (int i = 0; i < T.length; i++)
 		{
 			System.out.println("Please enter the probability of a plus-x state for variable #" + (i+1));
-			T[i][1] = experiment.nextDouble();
+			T[i][0] = experiment.nextDouble();
 			// plus and minus must sum to unity
-			T[i][2] = 1 - T[i][1];
+			T[i][1] = 1 - T[i][0];
 			System.out.println("Please enter the probability of a plus-y state for variable #" + (i+1));
-			T[i][3] = experiment.nextDouble();
+			T[i][2] = experiment.nextDouble();
 			// plus and minus must sum to unity
-			T[i][4] = 1 - T[i][3];
+			T[i][3] = 1 - T[i][2];
 			System.out.println("Please enter the probability of a plus-z state for variable #" + (i+1));
-			T[i][5] = experiment.nextDouble();
+			T[i][4] = experiment.nextDouble();
 			// plus and minus must sum to unity
-			T[i][6] = 1 - T[i][5];
+			T[i][5] = 1 - T[i][4];
 		}
 		
 		
