@@ -16,9 +16,9 @@ public class Experimenter {
 		probabilities = initialProbabilities;
 		// set guess table to be equally likely for all values
 		measurementTable = new double[probabilities.length];
-		for (double d : measurementTable)
+		for (int d = 0; d < measurementTable.length; d++)
 		{
-			d = 1/(measurementTable.length);
+			measurementTable[d] = 1/(measurementTable.length);
 		}
 		
 		// rest of the variables
