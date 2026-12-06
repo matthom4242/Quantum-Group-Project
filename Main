@@ -8,6 +8,29 @@ public class Driver {
 		Scanner experiment = new Scanner(System.in);
 		
 		System.out.println("Please enter the number of variables (A,B,C,etc.):");
+
+while (!experiment.hasNextInt())
+		{
+			//prevents the program from breaking if there is a typo
+		    System.out.println("Invalid input. Enter a positive integer:");
+		    experiment.next();
+		}
+
+		int numberVariables = experiment.nextInt();
+
+		while (numberVariables <= 0)
+		{
+		    System.out.println("Enter a positive integer:");
+
+		    while (!experiment.hasNextInt())
+		    {
+		        System.out.println("Invalid input. Enter a positive integer:");
+		        experiment.next();
+		    }
+
+		    numberVariables = experiment.nextInt();
+		}
+
 		double[][] T = new double[experiment.nextInt()][6];
 		// fill out the game's probability table
 		for (int i = 0; i < T.length; i++)
