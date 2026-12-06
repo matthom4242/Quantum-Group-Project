@@ -71,11 +71,60 @@ while (!experiment.hasNextInt())
 		Experimenter E = new Experimenter(T,numberGuesses,startingAskCost,startingFailCost);
 		
 		// Main loop
-		while(numberGuesses > 0)
+		while (numberGuesses > 0)
 		{
-			E.updateCosts(numberGuesses);
-			numberGuesses = E.decideNextMove(numberGuesses);
+		    E.updateCosts(numberGuesses);
+
+		    int bestChoice = E.getMostLikelyState();
+
+		    double expectedFailureCost =
+		            E.getFailCost() * (1 - E.getMeasuredValue(bestChoice));
+		    	//checks if the program makes a correct guess, a correct guess will result in success message while incorrect guess results in continuation of program.
+		    if (expectedFailureCost < E.getAskCost())
+		    {
+		        numberGuesses = E.makeGuess(numberGuesses, bestChoice);
+
+		        System.out.println("Was the guess correct? (y/n)");
+		        String input = experiment.next();
+		        //corrects for misinput
+		        while (!input.equalsIgnoreCase("y") && !input.equalsIgnoreCase("n"))
+		        {
+		            System.out.println("Invalid input. Enter y or n:");
+		            input = experiment.next();
+		        }
+		        //Break if the program guesses correctly
+		        if (input.equalsIgnoreCase("y"))
+		        {
+		            System.out.println("Correct guess! Game over.");
+		            break;
+		        }
+		        //Implement rejectGuess to prevent the program from re-guessing the same thing twice after an incorrect guess
+		        else
+		        {
+		            E.rejectGuess(bestChoice);
+		            System.out.println("Incorrect guess. Continuing...");
+		        }
+		    }
+		    //Take measurement when not enough information for guess
+		    else
+		    {
+		        int axis = E.makeMeasurement();
+
+		        System.out.println("Enter measurement result (+1 or -1):");
+		        String input = experiment.next();
+		        //Reject invalid inputs
+		        while (!input.equals("1") && !input.equals("+1") && !input.equals("-1"))
+		        {
+		            System.out.println("Invalid input. Enter +1 or -1:");
+		            input = experiment.next();
+		        }
+
+		        boolean outcome = !input.equals("-1");
+		        //Updates table with gained information
+		        E.updateMeasurementTable(axis, outcome);
+		    }
 		}
 	}
+
 
 }
