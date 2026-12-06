@@ -68,6 +68,15 @@ public class Experimenter {
 		    return -probability * Math.log(probability);
 
 	}
+	public double getFailCost()
+		{
+		    return failCost;
+		}
+
+	public double getAskCost()
+		{
+		    return askCost;
+		}
 	
 	public double getTableInformation(int index, int dimension)
 	{
