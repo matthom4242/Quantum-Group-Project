@@ -242,7 +242,31 @@ public double getExpectedInformationGain(int axis)
 		numGuessesLeft -= 1;
 		return numGuessesLeft;
 	}
+	public void rejectGuess(int choice)
+		{
+		    // An incorrect guess eliminates this state
+		    measurementTable[choice] = 0;
 
+		    // Calculate the sum of the remaining probabilities
+		    double total = 0;
+
+		    for (int i = 0; i < measurementTable.length; i++)
+		    {
+		        total += measurementTable[i];
+		    }
+
+		    if (total == 0)
+		    {
+		        throw new IllegalStateException(
+		                "No possible states remaining.");
+		    }
+
+		    // Renormalize the probabilities
+		    for (int i = 0; i < measurementTable.length; i++)
+		    {
+		        measurementTable[i] /= total;
+		    }
+		}
 	public int decideNextMove(numGuessesLeft)
 	{
 		// iterate through each choice, if failCost < askCost -> guess, else iterate until finished
