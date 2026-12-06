@@ -135,6 +135,56 @@ public class Experimenter {
 
 		    return bestAxis;
 		}
+
+public double getExpectedInformationGain(int axis)
+		{
+		    double currentEntropy = 0;
+
+		    // Calculate the entropy of the current belief distribution
+		    for (int i = 0; i < measurementTable.length; i++)
+		    {
+		        currentEntropy += Information(measurementTable[i]);
+		    }
+
+		    double expectedEntropy = 0;
+
+		    // Check both possible outcomes:
+		    // outcomeIndex 0 - positive, outcomeIndex 1 - negative
+		    for (int outcomeIndex = 0; outcomeIndex < 2; outcomeIndex++)
+		    {
+		        int dimension = axis * 2 + outcomeIndex;
+
+		        // Calculate probability of this measurement outcome
+		        double outcomeProbability = 0;
+
+		        for (int i = 0; i < measurementTable.length; i++)
+		        {
+		            outcomeProbability += measurementTable[i] * probabilities[i][dimension];
+		        }
+
+		        // Skip an outcome that has zero probability
+		        if (outcomeProbability == 0)
+		        {
+		            continue;
+		        }
+
+		        // Calculate the entropy after this possible outcome
+		        double posteriorEntropy = 0;
+
+		        for (int i = 0; i < measurementTable.length; i++)
+		        {
+		            double posterior = measurementTable[i] * probabilities[i][dimension] / outcomeProbability;
+
+		            posteriorEntropy += Information(posterior);
+		        }
+
+		        expectedEntropy += outcomeProbability * posteriorEntropy;
+		    }
+
+		    // Information gain = current entropy - expected future entropy
+		    return currentEntropy - expectedEntropy;
+		}
+		
 	
 	public void updateMeasurementTable(int[] choice, boolean outcome)
 	{
