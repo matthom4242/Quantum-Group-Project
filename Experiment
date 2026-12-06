@@ -135,7 +135,8 @@ public class Experimenter {
 			{
 				if (i != choice[0])
 				{
-					setMeasuredValue(choice[i],choice[i]-(change/(measurementTable.length-1)));
+					setMeasuredValue(i, getMeasuredValue(i)-(change/(measurementTable.length-1)));
+
 				}
 			}
 
@@ -150,7 +151,8 @@ public class Experimenter {
 			{
 				if (i != choice[0])
 				{
-					setMeasuredValue(choice[i],choice[i]-(change/(measurementTable.length-1)));
+					setMeasuredValue(i, getMeasuredValue(i)-(change/(measurementTable.length-1)));
+
 				}
 			}
 		}
