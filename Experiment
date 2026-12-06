@@ -89,7 +89,7 @@ public class Experimenter {
 		failCost = (5*Math.cos(Math.PI/2*numGuessesLeft/19))*(1/(1+points));	
 	}
 	
-	public double makeMeasurement()
+	public int[] makeMeasurement()
 	{
 		int[] choice = {0,0};
 		// calculate the highest entropy of the measurement table
@@ -121,6 +121,7 @@ public class Experimenter {
 		{
 			System.out.println("Please make a measurement of the z-state of variable #" + (choice[0]+1));
 		}
+		return choice;
 	}
 	
 	public void updateMeasurementTable(int[] choice, boolean outcome)
