@@ -102,40 +102,39 @@ public class Experimenter {
 	failCost = 5.0;
 	}
 	
-	public int[] makeMeasurement()
-	{
-		int[] choice = {0,0};
-		// calculate the highest entropy of the measurement table
-		for (int i = 0; i < measurementTable.length; i++)
+	public int makeMeasurement()
 		{
-			if (Information(measurementTable[i]) > Information(measurementTable[choice[0]]))
-			{
-				choice[0] = i;
-			}
+			//Set integer best axis, this is used in the driver to determine the best guess. A value of 0 corresponds to X, while 1-Y, and 2-Z
+		    int bestAxis = 0;
+		    double bestInformationGain = getExpectedInformationGain(0);
+
+		    // Compare X, Y, and Z measurements
+		    for (int axis = 1; axis < 3; axis++)
+		    {
+		        double informationGain = getExpectedInformationGain(axis);
+
+		        if (informationGain > bestInformationGain)
+		        {
+		            bestInformationGain = informationGain;
+		            bestAxis = axis;
+		        }
+		    }
+
+		    if (bestAxis == 0)
+		    {
+		        System.out.println("Please make an X measurement.");
+		    }
+		    else if (bestAxis == 1)
+		    {
+		        System.out.println("Please make a Y measurement.");
+		    }
+		    else
+		    {
+		        System.out.println("Please make a Z measurement.");
+		    }
+
+		    return bestAxis;
 		}
-		// calculate the highest information for a measurement of that variable
-		for (int j = 0; j < probabilities[choice[0]].length; j++)
-		{
-			if (Information(probabilities[choice[0]][j]) > Information(probabilities[choice[0]][1]))
-			{
-				choice[1] = j;
-			}
-		}
-		// ask for a measurement of choice[0] along choice[1]
-		if (choice[1] == 0 || choice[1] == 1) // x measurement
-		{
-			System.out.println("Please make a measurement of the x-state of variable #" + (choice[0]+1));
-		}
-		else if (choice[1] == 2 || choice[1] == 3) // y measurement
-		{
-			System.out.println("Please make a measurement of the y-state of variable #" + (choice[0]+1));
-		}
-		else // z measurement
-		{
-			System.out.println("Please make a measurement of the z-state of variable #" + (choice[0]+1));
-		}
-		return choice;
-	}
 	
 	public void updateMeasurementTable(int[] choice, boolean outcome)
 	{
