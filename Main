@@ -77,10 +77,12 @@ while (!experiment.hasNextInt())
 
 		    int bestChoice = E.getMostLikelyState();
 
-		    double expectedFailureCost =
-		            E.getFailCost() * (1 - E.getMeasuredValue(bestChoice));
-		    	//checks if the program makes a correct guess, a correct guess will result in success message while incorrect guess results in continuation of program.
-		    if (expectedFailureCost < E.getAskCost())
+		//Calculates the cost of making incorrect guess by multiplying the cost of a failure by 1- the probability of the most probable guess being incorrect
+		    double expectedFailureCost = E.getFailCost() * (1 - E.getMeasuredValue(bestChoice));
+
+		//checks if the program makes a correct guess, a correct guess will result in success message while incorrect guess results in continuation of program.
+		//expected fail cost is weighed against the askCost to determine whether the system should make a guess or not   
+		if (expectedFailureCost < E.getAskCost())
 		    {
 		        numberGuesses = E.makeGuess(numberGuesses, bestChoice);
 
