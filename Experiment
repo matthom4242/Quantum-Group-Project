@@ -174,7 +174,8 @@ public class Experimenter {
 		{
 			if (failCost*getMeasuredInformation(i) < askCost)
 			{
-				this.makeGuess(numGuessesLeft,i);
+				numGuessesLeft = this.makeGuess(numGuessesLeft,i);
+				return numGuessesLeft;
 			}
 		}
 		this.makeMeasurement();
