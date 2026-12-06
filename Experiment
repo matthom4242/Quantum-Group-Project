@@ -18,7 +18,7 @@ public class Experimenter {
 		measurementTable = new double[probabilities.length];
 		for (int d = 0; d < measurementTable.length; d++)
 		{
-			measurementTable[d] = 1/(measurementTable.length);
+			measurementTable[d] = 1.0/(measurementTable.length);
 		}
 		
 		// rest of the variables
