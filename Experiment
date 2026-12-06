@@ -61,8 +61,12 @@ public class Experimenter {
 	
 	public double Information(double probability)
 	{
-		// Shannon Entropy
-		return -1*Math.log(probability)*probability;
+		//Shannon Entropy
+		 if (probability == 0)
+		        return 0;
+
+		    return -probability * Math.log(probability);
+
 	}
 	
 	public double getTableInformation(int index, int dimension)
