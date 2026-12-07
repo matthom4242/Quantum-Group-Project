@@ -4,13 +4,12 @@ public class Experimenter {
 	// updatable probability table used for guesses
 	private double[][] probabilities;
 	private double[] measurementTable;
-	private int numGuessesLeft;
 	private double askCost;
 	private double failCost;
 	private int points;
 	
 	// get the initial table from the player in main
-	public Experimenter(double[][] initialProbabilities,int initalNumGuesses,double initialAskCost,double initialFailCost)
+	public Experimenter(double[][] initialProbabilities,double initialAskCost,double initialFailCost)
 	{
 		// set inital values from table
 		probabilities = initialProbabilities;
@@ -22,7 +21,6 @@ public class Experimenter {
 		}
 		
 		// rest of the variables
-		numGuessesLeft = initalNumGuesses;
 		askCost = initialAskCost;
 		failCost = initialFailCost;
 		points = 0;
@@ -88,12 +86,14 @@ public class Experimenter {
 		return Information(measurementTable[index]);
 	}
 	
-	public void updateCosts(int numGuessesRemaining)
-	{
-	numGuessesLeft = numGuessesRemaining;
-	askCost = 1.0;
-	failCost = 5.0;
-	}
+	public void updateCosts(int measurementsTaken, int measurementMax)
+		{
+			// Increase the effective cost of measurements as the number of available measurements decreases
+		    askCost = 1.0 + (double) measurementsTaken / measurementMax;
+
+		    // Incorrect guess penalty remains constant
+		    failCost = 5.0;
+		}
 	
 	public int makeMeasurement()
 		{
@@ -211,30 +211,14 @@ public double getExpectedInformationGain(int axis)
 		        measurementTable[i] = measurementTable[i] * probabilities[i][dimension]/ totalProbability;
 		    }
 		}
-		else // down-state
-		{
-			double change = Information(probabilities[choice[0]][(choice[1]*2)+1]);
-			// update the probability with some function of the entropy of the measurement
-			setMeasuredValue(choice[0],getMeasuredValue(choice[0])+change);
-			// re-normalize
-			for (int i = 0; i < measurementTable.length; i++)
-			{
-				if (i != choice[0])
-				{
-					setMeasuredValue(i, getMeasuredValue(i)-(change/(measurementTable.length-1)));
-
-				}
-			}
-		}
 		
-	}
+	
 
-	public int makeGuess(numGuessesLeft,int choice)
-	{
-		System.out.println("Guess: Variable #" + (choice+1));
-		numGuessesLeft -= 1;
-		return numGuessesLeft;
-	}
+	public void makeGuess(int choice)
+		{
+			System.out.println("Guess: Variable #" + (choice+1));
+			
+		}
 
 	public void rejectGuess(int choice)
 		{
