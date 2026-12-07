@@ -6,7 +6,7 @@ public class Experimenter {
 	private double[] measurementTable;
 	private double askCost;
 	private double failCost;
-	private int points;
+	
 	
 	// get the initial table from the player in main
 	public Experimenter(double[][] initialProbabilities,double initialAskCost,double initialFailCost)
@@ -23,7 +23,7 @@ public class Experimenter {
 		// rest of the variables
 		askCost = initialAskCost;
 		failCost = initialFailCost;
-		points = 0;
+		
 		
 	}
 	
