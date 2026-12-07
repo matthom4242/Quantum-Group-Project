@@ -129,8 +129,9 @@ while (!experiment.hasNextInt())
 		        E.updateMeasurementTable(axis, outcome);
 				measurementsTaken++;
 		    }
-			experiment.close();
+			
 		}
+		experiment.close();
 	}
 
 
