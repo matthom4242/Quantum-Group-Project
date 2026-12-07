@@ -31,9 +31,10 @@ while (!experiment.hasNextInt())
 		    numberVariables = experiment.nextInt();
 		}
 
-		double[][] T = new double[experiment.nextInt()][6];
+		double[][] T = new double[numberVariables][6];
 		String[] axes = {"x", "y", "z"};
-		//Nested for loop allows easier implementation
+
+		//Fills out probability table
 		for (int i = 0; i < T.length; i++)
 		{
 		    for (int j = 0; j < 6; j += 2)
@@ -65,15 +66,17 @@ while (!experiment.hasNextInt())
 		}
 		
 		
-		int numberGuesses = 20;
+		int measurementsTaken = 0;
+		int measurementMax = 20;
 		int startingAskCost = 1;
 		int startingFailCost = 5;
-		Experimenter E = new Experimenter(T,numberGuesses,startingAskCost,startingFailCost);
+
+		Experimenter2 E = new Experimenter2(T, startingAskCost, startingFailCost);
 		
 		// Main loop
-		while (numberGuesses > 0)
+		while (true)
 		{
-		    E.updateCosts(numberGuesses);
+		    E.updateCosts(measurementsTaken, measurementMax);
 
 		    int bestChoice = E.getMostLikelyState();
 
@@ -82,9 +85,9 @@ while (!experiment.hasNextInt())
 
 		//checks if the program makes a correct guess, a correct guess will result in success message while incorrect guess results in continuation of program.
 		//expected fail cost is weighed against the askCost to determine whether the system should make a guess or not   
-		if (expectedFailureCost < E.getAskCost())
+		if (expectedFailureCost < E.getAskCost() || measurementsTaken >= measurementMax)
 		    {
-		        numberGuesses = E.makeGuess(numberGuesses, bestChoice);
+		        E.makeGuess(bestChoice);
 
 		        System.out.println("Was the guess correct? (y/n)");
 		        String input = experiment.next();
@@ -107,7 +110,7 @@ while (!experiment.hasNextInt())
 		            System.out.println("Incorrect guess. Continuing...");
 		        }
 		    }
-		    //Take measurement when not enough information for guess
+		    //Take measurement when not enough information for guess and increments the number of guesses
 		    else
 		    {
 		        int axis = E.makeMeasurement();
@@ -124,7 +127,9 @@ while (!experiment.hasNextInt())
 		        boolean outcome = !input.equals("-1");
 		        //Updates table with gained information
 		        E.updateMeasurementTable(axis, outcome);
+				measurementsTaken++;
 		    }
+			experiment.close();
 		}
 	}
 
