@@ -87,13 +87,18 @@ public class Experimenter {
 	}
 	
 	public void updateCosts(int measurementsTaken, int measurementMax)
-		{
-			// Increase the effective cost of measurements as the number of available measurements decreases
-		    askCost = 1.0 + (double) measurementsTaken / measurementMax;
-
-		    // Incorrect guess penalty remains constant
-		    failCost = 5.0;
-		}
+	{
+		//asymptotic cost function
+	    if (measurementsTaken >= measurementMax)
+	    {
+	        askCost = Double.POSITIVE_INFINITY;
+	    }
+	    else
+	    {
+	        askCost = (double) measurementMax / (measurementMax - measurementsTaken);
+	    }
+	    failCost = 5.0;
+	}
 	
 	public int makeMeasurement()
 		{
