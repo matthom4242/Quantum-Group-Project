@@ -71,7 +71,7 @@ while (!experiment.hasNextInt())
 		int startingAskCost = 1;
 		int startingFailCost = 5;
 
-		Experimenter2 E = new Experimenter2(T, startingAskCost, startingFailCost);
+		Experimenter E = new Experimenter(T, startingAskCost, startingFailCost);
 		
 		// Main loop
 		while (true)
